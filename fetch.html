@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h4>weather information</h4>
+    <button onClick="getweather()">click me for weather data</button>
+    <pre id="output"></pre>
+    <script>
+        let btn=document.querySelector("button");
+        function getweather(){
+            let latitude="17.385";
+            let longitude="78.4867";
+            let url="https://api.open-meteo.com/v1/forecast?latitude="+latitude+"&longitude="+longitude+"&current_weather=true";
+            fetch(url)
+            .then (response=>response.json())
+            .then (data=>
+            document.getElementById("output").textContent=JSON.stringify(data,null,5));
+        }
+        //btn.addEventListener("click",getweather);
+    </script>
+    
+</body>
+</html>
